@@ -57,6 +57,14 @@ input{width:100%;font-family:inherit;font-size:16px;padding:12px;border:2px soli
 .vbar button{flex:1;font-family:inherit;font-weight:700;font-size:14px;border:none;border-radius:10px;padding:9px;cursor:pointer;background:#ffffff1f;color:#fff}
 .vbar button.y{background:var(--yl);color:var(--nv)}
 .done{display:none;text-align:center;background:#e8f5e9;color:var(--ok);font-weight:800;border-radius:12px;padding:8px;margin-top:8px}
+.badge{margin:14px auto 4px;max-width:330px;background:linear-gradient(135deg,#1a2b5e,#2a3f7e);color:#fff;border-radius:22px;padding:18px 16px 16px;box-shadow:0 6px 0 #ffc928;position:relative}
+.badge .ic{font-size:46px;line-height:1}
+.badge .rd{font-size:24px;font-weight:800;color:#ffc928;margin-top:4px}
+.badge .nx{margin-top:10px;background:#fff;color:#1a2b5e;border-radius:12px;padding:8px 10px;font-weight:800;font-size:17px;line-height:1.6}
+.badge .nx small{display:block;font-size:12px;color:#6b7590;font-weight:700}
+.rev{margin-top:14px;text-align:right}
+.rev p{font-weight:800;color:#c62828;margin-bottom:8px}
+.gd{display:flex;gap:8px;margin-top:10px}.gd button{flex:1;font-family:inherit;font-weight:700;font-size:15px;border:2px solid #cfd6e6;background:#fff;border-radius:12px;padding:9px;cursor:pointer}.gd button.on{border-color:var(--nv);background:#eef2fb;color:var(--nv)}
 #view.flash .card{animation:flash 1.2s}
 @keyframes flash{0%,100%{box-shadow:0 3px 0 #dde3f0}40%{box-shadow:0 0 0 5px var(--yl)}}
 </style>
@@ -65,16 +73,18 @@ input{width:100%;font-family:inherit;font-size:16px;padding:12px;border:2px soli
 <canvas id="conf"></canvas>
 <div class="app">
   <div class="top"><span class="logo">عَمُّو حَرُّوسْ</span><h1>درس الأسماء الخمسة وإعرابها: الشرح والاختبار</h1><button id="mute" title="الصوت">🔊</button></div>
-  <div class="step"><b>1</b> شاهد شرح الدرس 🎬</div>
-  <div class="vid">
-    <video id="lv" controls playsinline preload="metadata" poster="poster.jpg" controlslist="nodownload">
-      <source src="lesson.mp4" type="video/mp4">
-      متصفّحك لا يدعم الفيديو.
-    </video>
-    <div class="vbar"><button id="slow">🐢 أبطأ</button><button id="back">⏪ 10 ثوانٍ</button><button class="y" id="toq">⬇ إلى الاختبار</button></div>
+  <div id="vbox">
+    <div class="step" id="vt"><b>1</b> شاهد شرح الدرس 🎬</div>
+    <div class="vid">
+      <video id="lv" controls playsinline preload="metadata" poster="poster.jpg" controlslist="nodownload">
+        <source src="lesson.mp4" type="video/mp4">
+        متصفّحك لا يدعم الفيديو.
+      </video>
+      <div class="vbar"><button id="slow">🐢 أبطأ</button><button id="back">⏪ 10 ثوانٍ</button><button class="y" id="toq">⬇ إلى الاختبار</button></div>
+    </div>
+    <div class="done" id="vd">✔ أحسنت! أنهيت الفيديو، الآن حلّ الاختبار 👇</div>
+    <div class="step" id="qs"><b>2</b> حلّ الاختبار ✍️</div>
   </div>
-  <div class="done" id="vd">✔ أحسنت! أنهيت الفيديو، الآن حلّ الاختبار 👇</div>
-  <div class="step" id="qs"><b>2</b> حلّ الاختبار ✍️</div>
   <div id="view"></div>
   <div class="foot">تَعَلَّمْ مع حَرُّوسْ · السنة الخامسة ابتدائي · الفصل الثاني<br>اشترك في قناة اليوتيوب وصفحتنا على الفايسبوك: تَعَلَّمْ مع حَرُّوسْ</div>
 </div>
@@ -100,7 +110,11 @@ const Q = [
 ];
 const Q0 = Q.slice();
 const TC = {'فهم':'#1565c0','تطبيق':'#2e7d32','فخّ ⚠️':'#c62828','إعراب':'#6a1b9a'};
-let i=0, score=0, name='', wrong=[], muted=false, AC=null;
+let i=0, score=0, name='', wrong=[], muted=false, AC=null, girl=false;
+const NEXT='المصدر من الفعل الثلاثي والمزيد بحرف';
+const VB=()=>document.getElementById('vbox'), LV=()=>document.getElementById('lv');
+function hideVid(){ const v=LV(), b=VB(), w=document.getElementById('view'); v.pause(); if(w.contains(b)) w.before(b); b.style.display='none'; }
+function vidInto(el){ const b=VB(), v=LV(); v.pause(); if(v.currentTime>0) v.currentTime=0; ['vt','qs','vd'].forEach(id=>document.getElementById(id).style.display='none'); document.getElementById('toq').style.display='none'; el.appendChild(b); b.style.display='block'; }
 const V=document.getElementById('view');
 function ctx(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return AC; }
 function tone(f,t0,d,type,vol){ const c=ctx(); if(!c||muted) return; const o=c.createOscillator(), g=c.createGain(); o.type=type||'sine'; o.frequency.value=f; g.gain.setValueAtTime(0.0001,c.currentTime+t0); g.gain.exponentialRampToValueAtTime(vol||0.25,c.currentTime+t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t0+d); o.connect(g); g.connect(c.destination); o.start(c.currentTime+t0); o.stop(c.currentTime+t0+d+0.05); }
@@ -110,11 +124,13 @@ function sEnd(){ [523,587,659,784,880,1047,1319].forEach((f,k)=>tone(f,k*0.11,0.
 document.getElementById('mute').onclick=function(){ muted=!muted; this.textContent=muted?'🔇':'🔊'; };
 function start(){
   V.innerHTML=`<div class="card start pop"><h2>مرحبًا يا بطل! 👋</h2>
-  <p>شاهدتَ فيديو <b>الأسماء الخمسة</b>؟ الآن اختبر نفسك!</p>
+  <p>شاهدتَ فيديو <b>الأسماء الخمسة</b> في الأعلى؟ الآن اختبر نفسك!</p>
   <ul><li>${Q.length} سؤالًا: فهم، وتطبيق، و<b style="color:#c62828">فخاخ</b>، وإعراب.</li><li>بعد كلّ جواب ترى التصحيح مباشرة 🔊.</li><li>في الأخير أرسل صورة نتيجتك لعَمُّو حَرُّوسْ.</li></ul>
+  <div class="gd"><button id="gb" class="${girl?'':'on'}">👦 تلميذ</button><button id="gg" class="${girl?'on':''}">👧 تلميذة</button></div>
   <input id="nm" placeholder="اكتب اسمك (اختياري)" maxlength="30">
   <button class="btn" id="go">🚀 ابدأ الاختبار</button></div>`;
-  document.getElementById('go').onclick=()=>{ Q.splice(0,Q.length,...Q0); name=document.getElementById('nm').value.trim(); ctx(); i=0; score=0; wrong=[]; show(); };
+  const gb=document.getElementById('gb'),gg=document.getElementById('gg');gb.onclick=()=>{girl=false;gb.className='on';gg.className='';};gg.onclick=()=>{girl=true;gg.className='on';gb.className='';};
+  document.getElementById('go').onclick=()=>{ Q.splice(0,Q.length,...Q0); name=document.getElementById('nm').value.trim(); ctx(); i=0; score=0; wrong=[]; hideVid(); show(); };
 }
 function show(){
   const x=Q[i];
@@ -134,16 +150,20 @@ function pick(k){
   document.getElementById('next').onclick=()=>{ i++; i<Q.length?show():end(); };
 }
 function end(){
+  const full=(Q.length===Q0.length&&score===Q.length);
   const p=score/Q.length, st=p>=0.9?3:p>=0.7?2:p>=0.5?1:0;
-  const msg=p>=0.9?'ممتاز! فهمتَ الدرس جيّدًا 🏆':p>=0.7?'جيّد جدًّا! راجع الأسئلة التي أخطأت فيها 👍':p>=0.5?'لا بأس، أعد مشاهدة الفيديو ثمّ حاول من جديد 💪':'أعد مشاهدة الفيديو بتركيز، وستنجح في المرّة القادمة 🌱';
+  const msg=full?'العلامة الكاملة! أنت بطل الأسماء الخمسة 🏆':p>=0.9?'ممتاز! فهمتَ الدرس جيّدًا 🏆':p>=0.7?'جيّد جدًّا! راجع الأسئلة التي أخطأت فيها 👍':p>=0.5?'لا بأس، أعد مشاهدة الفيديو ثمّ حاول من جديد 💪':'أعد مشاهدة الفيديو بتركيز، وستنجح في المرّة القادمة 🌱';
   V.innerHTML=`<div class="card res pop"><div>${name?'النتيجة: '+name:'نتيجتك'}</div><div class="big">${score} / ${Q.length}</div>
   <div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><p><b>${msg}</b></p>
   <p style="margin-top:8px">📸 خذ صورة لهذه الشاشة وأرسلها في تعليقات الدرس على تيليغرام.</p>
   ${wrong.length?'<button class="btn sec" id="rw">🔁 أعيد الأسئلة التي أخطأتُ فيها ('+wrong.length+')</button>':''}
   <button class="btn" id="again">↩️ أعيد الاختبار كاملًا</button></div>`;
+  const card=V.querySelector('.res');
+  if(full){ const b=document.createElement('div'); b.className='badge pop'; b.innerHTML=`<div class="ic">🎖️</div><div class="rd">${girl?'أنتِ جاهزة':'أنت جاهز'} للدرس القادم!</div><div class="nx"><small>الدرس القادم</small>${NEXT}</div>`; card.insertBefore(b,card.querySelector('.stars').nextSibling); }
+  else { const r=document.createElement('div'); r.className='rev'; r.innerHTML='<p>🎬 '+(Q.length<Q0.length&&score===Q.length?'أحسنت، صحّحتَ أخطاءك! أعد الاختبار كاملًا لتحصل على بطاقة «جاهز للدرس القادم».':'لم تحصل على العلامة الكاملة بعد. أعد مشاهدة الشرح، ثمّ أعد المحاولة:')+'</p>'; card.insertBefore(r,card.querySelector('#rw')||card.querySelector('#again')); vidInto(r); }
   sEnd(); if(st>=2) confetti();
-  document.getElementById('again').onclick=()=>{ Q.splice(0,Q.length,...Q0); i=0; score=0; wrong=[]; show(); };
-  const rw=document.getElementById('rw'); if(rw) rw.onclick=()=>{ const keep=wrong.map(k=>Q[k]); Q.splice(0,Q.length,...keep); i=0; score=0; wrong=[]; show(); };
+  document.getElementById('again').onclick=()=>{ hideVid(); Q.splice(0,Q.length,...Q0); i=0; score=0; wrong=[]; show(); };
+  const rw=document.getElementById('rw'); if(rw) rw.onclick=()=>{ hideVid(); const keep=wrong.map(k=>Q[k]); Q.splice(0,Q.length,...keep); i=0; score=0; wrong=[]; show(); };
 }
 function confetti(){
   const c=document.getElementById('conf'), g=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
@@ -156,7 +176,7 @@ start();
  document.getElementById('toq').onclick=()=>{v.pause();go();};
  document.getElementById('back').onclick=()=>{v.currentTime=Math.max(0,v.currentTime-10);};
  const sb=document.getElementById('slow');sb.onclick=()=>{const r=v.playbackRate===1?0.75:1;v.playbackRate=r;sb.textContent=r===1?'🐢 أبطأ':'▶ عادي';};
- v.addEventListener('ended',()=>{document.getElementById('vd').style.display='block';if(document.fullscreenElement)document.exitFullscreen();setTimeout(go,600);});
+ v.addEventListener('ended',()=>{if(!document.getElementById('view').contains(v)){document.getElementById('vd').style.display='block';}else return;if(document.fullscreenElement)document.exitFullscreen();setTimeout(go,600);});
 })();
 </script>
 </body>
