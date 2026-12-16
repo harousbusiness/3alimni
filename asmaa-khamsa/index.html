@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>اختبار: الأسماء الخمسة · تَعَلَّمْ مع حَرُّوسْ</title>
+<title>درس واختبار: الأسماء الخمسة · تَعَلَّمْ مع حَرُّوسْ</title>
 <meta name="claude:search" content="اختبار إلكترونيّ تفاعليّ بالعربيّة لتلاميذ السنة الخامسة ابتدائي في درس الأسماء الخمسة وإعرابها. يجيب التلميذ عن 17 سؤالًا متعدّد الخيارات فيها فهم وتطبيق وفخاخ وإعراب، ويرى التصحيح فورًا مع مؤثّرات صوتيّة ونتيجة بالنجوم. تصميم كحليّ وأصفر مناسب للهاتف.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
@@ -49,12 +49,32 @@ input{width:100%;font-family:inherit;font-size:16px;padding:12px;border:2px soli
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 .pop{animation:pop .35s}
 #conf{position:fixed;inset:0;pointer-events:none}
+.step{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--nv);font-size:16px;margin:16px 4px 8px}
+.step b{background:var(--yl);color:var(--nv);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 3px 0 #d9a300}
+.vid{background:#0f1a3a;border-radius:18px;overflow:hidden;box-shadow:0 4px 0 #0a1230;position:relative}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vbar{display:flex;gap:8px;padding:10px;background:var(--nv)}
+.vbar button{flex:1;font-family:inherit;font-weight:700;font-size:14px;border:none;border-radius:10px;padding:9px;cursor:pointer;background:#ffffff1f;color:#fff}
+.vbar button.y{background:var(--yl);color:var(--nv)}
+.done{display:none;text-align:center;background:#e8f5e9;color:var(--ok);font-weight:800;border-radius:12px;padding:8px;margin-top:8px}
+#view.flash .card{animation:flash 1.2s}
+@keyframes flash{0%,100%{box-shadow:0 3px 0 #dde3f0}40%{box-shadow:0 0 0 5px var(--yl)}}
 </style>
 </head>
 <body>
 <canvas id="conf"></canvas>
 <div class="app">
-  <div class="top"><span class="logo">عَمُّو حَرُّوسْ</span><h1>اختبار الدرس: الأسماء الخمسة وإعرابها</h1><button id="mute" title="الصوت">🔊</button></div>
+  <div class="top"><span class="logo">عَمُّو حَرُّوسْ</span><h1>درس الأسماء الخمسة وإعرابها: الشرح والاختبار</h1><button id="mute" title="الصوت">🔊</button></div>
+  <div class="step"><b>1</b> شاهد شرح الدرس 🎬</div>
+  <div class="vid">
+    <video id="lv" controls playsinline preload="metadata" poster="poster.jpg" controlslist="nodownload">
+      <source src="lesson.mp4" type="video/mp4">
+      متصفّحك لا يدعم الفيديو.
+    </video>
+    <div class="vbar"><button id="slow">🐢 أبطأ</button><button id="back">⏪ 10 ثوانٍ</button><button class="y" id="toq">⬇ إلى الاختبار</button></div>
+  </div>
+  <div class="done" id="vd">✔ أحسنت! أنهيت الفيديو، الآن حلّ الاختبار 👇</div>
+  <div class="step" id="qs"><b>2</b> حلّ الاختبار ✍️</div>
   <div id="view"></div>
   <div class="foot">تَعَلَّمْ مع حَرُّوسْ · السنة الخامسة ابتدائي · الفصل الثاني<br>اشترك في قناة اليوتيوب وصفحتنا على الفايسبوك: تَعَلَّمْ مع حَرُّوسْ</div>
 </div>
@@ -90,7 +110,7 @@ function sEnd(){ [523,587,659,784,880,1047,1319].forEach((f,k)=>tone(f,k*0.11,0.
 document.getElementById('mute').onclick=function(){ muted=!muted; this.textContent=muted?'🔇':'🔊'; };
 function start(){
   V.innerHTML=`<div class="card start pop"><h2>مرحبًا يا بطل! 👋</h2>
-  <p>هذا اختبار درس <b>الأسماء الخمسة</b> بعد مشاهدة فيديو عَمُّو حَرُّوسْ.</p>
+  <p>شاهدتَ فيديو <b>الأسماء الخمسة</b>؟ الآن اختبر نفسك!</p>
   <ul><li>${Q.length} سؤالًا: فهم، وتطبيق، و<b style="color:#c62828">فخاخ</b>، وإعراب.</li><li>بعد كلّ جواب ترى التصحيح مباشرة 🔊.</li><li>في الأخير أرسل صورة نتيجتك لعَمُّو حَرُّوسْ.</li></ul>
   <input id="nm" placeholder="اكتب اسمك (اختياري)" maxlength="30">
   <button class="btn" id="go">🚀 ابدأ الاختبار</button></div>`;
@@ -131,6 +151,13 @@ function confetti(){
   let n=0; (function f(){ g.clearRect(0,0,c.width,c.height); P.forEach(p=>{p.y+=p.v; p.x+=Math.sin(p.a+=0.05); g.fillStyle=p.c; g.fillRect(p.x,p.y,p.r,p.r*0.6);}); if(++n<260) requestAnimationFrame(f); else g.clearRect(0,0,c.width,c.height); })();
 }
 start();
+(function(){const v=document.getElementById('lv'),q=document.getElementById('qs');
+ const go=()=>{q.scrollIntoView({behavior:'smooth',block:'start'});const w=document.getElementById('view');w.classList.remove('flash');void w.offsetWidth;w.classList.add('flash');};
+ document.getElementById('toq').onclick=()=>{v.pause();go();};
+ document.getElementById('back').onclick=()=>{v.currentTime=Math.max(0,v.currentTime-10);};
+ const sb=document.getElementById('slow');sb.onclick=()=>{const r=v.playbackRate===1?0.75:1;v.playbackRate=r;sb.textContent=r===1?'🐢 أبطأ':'▶ عادي';};
+ v.addEventListener('ended',()=>{document.getElementById('vd').style.display='block';if(document.fullscreenElement)document.exitFullscreen();setTimeout(go,600);});
+})();
 </script>
 </body>
 </html>
