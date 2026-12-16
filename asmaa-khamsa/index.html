@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>اختبار: الأسماء الخمسة · تَعَلَّمْ مع حَرُّوسْ</title>
+<meta name="claude:search" content="اختبار إلكترونيّ تفاعليّ بالعربيّة لتلاميذ السنة الخامسة ابتدائي في درس الأسماء الخمسة وإعرابها. يجيب التلميذ عن 17 سؤالًا متعدّد الخيارات فيها فهم وتطبيق وفخاخ وإعراب، ويرى التصحيح فورًا مع مؤثّرات صوتيّة ونتيجة بالنجوم. تصميم كحليّ وأصفر مناسب للهاتف.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#1a2b5e;--yl:#ffc928;--ok:#2e7d32;--no:#c62828;--bg:#f4f6fb}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Cairo,Tahoma,Arial,sans-serif;background:var(--bg);color:#1d2433;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:560px;padding:14px 14px 30px}
+.top{background:var(--nv);color:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 0 #0f1a3a}
+.top .logo{background:var(--yl);color:var(--nv);font-weight:800;border-radius:12px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.top h1{font-size:17px;line-height:1.4;flex:1}
+.top button{background:none;border:2px solid #fff6;color:#fff;border-radius:10px;font-size:18px;padding:2px 8px;cursor:pointer}
+.card{background:#fff;border-radius:18px;padding:18px;margin-top:14px;box-shadow:0 3px 0 #dde3f0}
+.start h2{font-size:22px;color:var(--nv);margin-bottom:8px}
+.start p{line-height:1.9;font-size:15px}
+.start ul{margin:10px 22px 0;line-height:2;font-size:15px}
+input{width:100%;font-family:inherit;font-size:16px;padding:12px;border:2px solid #cfd6e6;border-radius:12px;margin:14px 0 6px;text-align:center}
+.btn{display:block;width:100%;font-family:inherit;font-weight:800;font-size:18px;border:none;border-radius:14px;padding:14px;cursor:pointer;background:var(--yl);color:var(--nv);box-shadow:0 4px 0 #d9a300;margin-top:12px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #d9a300}
+.btn.sec{background:#eef2fb;box-shadow:0 4px 0 #cfd6e6}
+.prog{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700;font-size:14px;color:var(--nv)}
+.bar{flex:1;height:12px;background:#dde3f0;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--yl),#ff9f1a);width:0;transition:width .4s}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:8px;padding:2px 10px;margin-bottom:8px}
+.q{font-size:19px;font-weight:800;line-height:1.7;color:#1d2433}
+.q .ar{font-family:Amiri,serif;font-size:24px;color:var(--nv)}
+.q u{text-decoration:none;border-bottom:3px solid var(--yl)}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{font-family:inherit;font-size:16px;font-weight:700;text-align:right;background:#fff;border:2.5px solid #dde3f0;border-radius:14px;padding:12px 14px;cursor:pointer;line-height:1.6;transition:.15s}
+.opt:hover{border-color:var(--nv)}
+.opt.ok{background:#e8f5e9;border-color:var(--ok);color:var(--ok)}
+.opt.no{background:#fdecec;border-color:var(--no);color:var(--no);animation:shake .35s}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.8;display:none}
+.fb.ok{display:block;background:#e8f5e9;border-right:5px solid var(--ok)}
+.fb.no{display:block;background:#fdecec;border-right:5px solid var(--no)}
+.fb b{font-size:17px}
+.res{text-align:center}
+.res .big{font-size:56px;font-weight:800;color:var(--nv);line-height:1.2}
+.stars{font-size:40px;letter-spacing:6px;margin:6px 0}
+.res p{font-size:16px;line-height:1.9}
+.foot{text-align:center;font-size:12px;color:#6b7590;margin-top:16px;line-height:1.8}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .35s}
+#conf{position:fixed;inset:0;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="conf"></canvas>
+<div class="app">
+  <div class="top"><span class="logo">عَمُّو حَرُّوسْ</span><h1>اختبار الدرس: الأسماء الخمسة وإعرابها</h1><button id="mute" title="الصوت">🔊</button></div>
+  <div id="view"></div>
+  <div class="foot">تَعَلَّمْ مع حَرُّوسْ · السنة الخامسة ابتدائي · الفصل الثاني<br>اشترك في قناة اليوتيوب وصفحتنا على الفايسبوك: تَعَلَّمْ مع حَرُّوسْ</div>
+</div>
+<script>
+const Q = [
+ {t:'فهم', q:'ما هي الأسماء الخمسة؟', o:['أبٌ · أخٌ · حمٌ · فو · ذو','أبٌ · أمٌّ · أخٌ · أختٌ · جدٌّ','كتابٌ · قلمٌ · بابٌ · بيتٌ · ولدٌ'], a:0, e:'الأسماء الخمسة: <b>أبٌ، أخٌ، حمٌ، فو، ذو</b>. احفظها هكذا: «أبٌ أخٌ حمٌ… فو وذو».'},
+ {t:'فهم', q:'تُرفع الأسماء الخمسة بـ:', o:['الواو','الألف','الياء','الضمّة'], a:0, e:'تذكّر حيلة عَمُّو حَرُّوسْ: <b>الواو ترفع رأسها</b> ← الرفع بالواو: جاء أبو أحمد.'},
+ {t:'فهم', q:'تُنصب الأسماء الخمسة بـ:', o:['الواو','الألف','الياء','الفتحة'], a:1, e:'<b>الألف تنتصب واقفة</b> ← النصب بالألف: احترمتُ أخا الطالب.'},
+ {t:'فهم', q:'تُجرّ الأسماء الخمسة بـ:', o:['الكسرة','الواو','الألف','الياء'], a:3, e:'<b>الياء تجرّ ذيلها إلى الأسفل</b> ← الجرّ بالياء: سلّمتُ على أبي التلميذ.'},
+ {t:'تطبيق', q:'اختر الكلمة الصحيحة:<br><span class="ar">جاءَ …… التلميذِ إلى المدرسة.</span>', o:['أبو','أبا','أبي'], a:0, e:'«مَن جاء؟» ← أبو: <b>فاعل مرفوع بالواو</b>.'},
+ {t:'تطبيق', q:'اختر الكلمة الصحيحة:<br><span class="ar">احترمتُ …… الطفلِ.</span>', o:['أخو','أخا','أخي'], a:1, e:'«احترمتُ ماذا؟» ← أخا: <b>مفعول به منصوب بالألف</b>.'},
+ {t:'تطبيق', q:'اختر الكلمة الصحيحة:<br><span class="ar">استمعتُ إلى …… العلمِ.</span>', o:['ذو','ذا','ذي'], a:2, e:'بعد حرف الجرّ «إلى» ← ذي: <b>اسم مجرور بالياء</b>.'},
+ {t:'فخّ ⚠️', q:'في جملة <span class="ar">«هذا <u>أبي</u>»</span>: هل تُعرب «أبي» بالحروف؟', o:['نعم، لأنّها من الأسماء الخمسة','لا، لأنّها مضافة إلى ياء المتكلّم'], a:1, e:'<b>فخّ!</b> إذا أُضيف الاسم إلى ياء المتكلّم (أبي، أخي) لا يُعرب بالحروف.'},
+ {t:'فخّ ⚠️', q:'في جملة <span class="ar">«زرتُ <u>آباءَ</u> التلاميذِ»</span>: هل «آباء» من الأسماء الخمسة؟', o:['نعم، لأنّ مفردها «أب»','لا، لأنّها جمع'], a:1, e:'<b>فخّ!</b> الأسماء الخمسة تكون <b>مفردة</b>. «آباء» جمع، فتُعرب بالحركات: منصوبة بالفتحة.'},
+ {t:'فخّ ⚠️', q:'في جملة <span class="ar">«نظّفْ <u>فمَك</u>»</span>: هل «فم» من الأسماء الخمسة؟', o:['نعم','لا، لأنّ فيها الميم'], a:1, e:'<b>فخّ!</b> «فو» من الأسماء الخمسة <b>بلا ميم</b>: نظّفْ <b>فاك</b> ✓ · نظّفْ فمَك (بالحركات).'},
+ {t:'فخّ ⚠️', q:'أيّ جملة صحيحة؟', o:['إنّ أبو سليمٍ طبيبٌ.','إنّ أبا سليمٍ طبيبٌ.','إنّ أبي سليمٍ طبيبٌ.'], a:1, e:'بعد «إنّ» يأتي اسمها <b>منصوبًا</b>، فنكتب: إنّ <b>أبا</b> سليم.'},
+ {t:'فخّ ⚠️', q:'أيّ جملة فيها خطأ؟', o:['سلّمتُ على أبو أحمد.','سلّمتُ على أبي أحمد.','جاء أبو أحمد.'], a:0, e:'بعد «على» يكون الاسم مجرورًا بالياء: سلّمتُ على <b>أبي</b> أحمد.'},
+ {t:'إعراب', q:'أعرب الكلمة التي تحتها خطّ:<br><span class="ar">سافرَ <u>أخو</u> الطالبِ.</span>', o:['فاعل مرفوع وعلامة رفعه الضمّة الظاهرة على آخره.','فاعل مرفوع وعلامة رفعه الواو لأنّه من الأسماء الخمسة، وهو مضاف.','مفعول به منصوب وعلامة نصبه الألف.'], a:1, e:'«مَن سافر؟» ← أخو: <b>فاعل مرفوع وعلامة رفعه الواو لأنّه من الأسماء الخمسة، وهو مضاف.</b>'},
+ {t:'إعراب', q:'أعرب الكلمة التي تحتها خطّ:<br><span class="ar">نظّفْ <u>فاك</u> بعد الأكل.</span>', o:['مفعول به منصوب وعلامة نصبه الألف لأنّه من الأسماء الخمسة، وهو مضاف.','فاعل مرفوع وعلامة رفعه الألف.','مفعول به منصوب وعلامة نصبه الفتحة.'], a:0, e:'«نظّفْ ماذا؟» ← فاك: <b>مفعول به منصوب وعلامة نصبه الألف لأنّه من الأسماء الخمسة، وهو مضاف</b>، والكاف ضمير متّصل في محلّ جرّ مضاف إليه.'},
+ {t:'إعراب', q:'أعرب الكلمة التي تحتها خطّ:<br><span class="ar">مررتُ بـ<u>أبي</u> الطفلِ.</span>', o:['اسم مجرور بالباء وعلامة جرّه الكسرة.','اسم مجرور بالباء وعلامة جرّه الياء لأنّه من الأسماء الخمسة، وهو مضاف.','مضاف إليه مجرور بالياء.'], a:1, e:'بعد حرف الجرّ «الباء» ← <b>اسم مجرور وعلامة جرّه الياء لأنّه من الأسماء الخمسة، وهو مضاف.</b>'},
+ {t:'إعراب', q:'في جملة <span class="ar">«جاء أبو <u>الطفلِ</u>»</span> تُعرب «الطفلِ»:', o:['صفة مجرورة.','مضاف إليه مجرور وعلامة جرّه الكسرة الظاهرة على آخره.','فاعل مرفوع.'], a:1, e:'قاعدة عَمُّو حَرُّوسْ: <b>نكرة (أبو) + معرّف بـ«ال» (الطفل) ← مضاف إليه مجرور.</b>'},
+ {t:'إعراب', q:'أعرب الكلمة التي تحتها خطّ:<br><span class="ar">كان جدّي <u>ذا</u> مالٍ.</span>', o:['خبر «كان» منصوب وعلامة نصبه الألف لأنّه من الأسماء الخمسة، وهو مضاف.','اسم «كان» مرفوع بالواو.','مفعول به منصوب بالفتحة.'], a:0, e:'خبر «كان» يكون <b>منصوبًا</b>، و«ذا» من الأسماء الخمسة فتُنصب <b>بالألف</b>.'}
+];
+const Q0 = Q.slice();
+const TC = {'فهم':'#1565c0','تطبيق':'#2e7d32','فخّ ⚠️':'#c62828','إعراب':'#6a1b9a'};
+let i=0, score=0, name='', wrong=[], muted=false, AC=null;
+const V=document.getElementById('view');
+function ctx(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return AC; }
+function tone(f,t0,d,type,vol){ const c=ctx(); if(!c||muted) return; const o=c.createOscillator(), g=c.createGain(); o.type=type||'sine'; o.frequency.value=f; g.gain.setValueAtTime(0.0001,c.currentTime+t0); g.gain.exponentialRampToValueAtTime(vol||0.25,c.currentTime+t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t0+d); o.connect(g); g.connect(c.destination); o.start(c.currentTime+t0); o.stop(c.currentTime+t0+d+0.05); }
+function sOk(){ [523,659,784,1047].forEach((f,k)=>tone(f,k*0.09,0.25,'triangle',0.22)); }
+function sNo(){ tone(196,0,0.25,'sawtooth',0.12); tone(147,0.18,0.35,'sawtooth',0.12); }
+function sEnd(){ [523,587,659,784,880,1047,1319].forEach((f,k)=>tone(f,k*0.11,0.3,'triangle',0.2)); }
+document.getElementById('mute').onclick=function(){ muted=!muted; this.textContent=muted?'🔇':'🔊'; };
+function start(){
+  V.innerHTML=`<div class="card start pop"><h2>مرحبًا يا بطل! 👋</h2>
+  <p>هذا اختبار درس <b>الأسماء الخمسة</b> بعد مشاهدة فيديو عَمُّو حَرُّوسْ.</p>
+  <ul><li>${Q.length} سؤالًا: فهم، وتطبيق، و<b style="color:#c62828">فخاخ</b>، وإعراب.</li><li>بعد كلّ جواب ترى التصحيح مباشرة 🔊.</li><li>في الأخير أرسل صورة نتيجتك لعَمُّو حَرُّوسْ.</li></ul>
+  <input id="nm" placeholder="اكتب اسمك (اختياري)" maxlength="30">
+  <button class="btn" id="go">🚀 ابدأ الاختبار</button></div>`;
+  document.getElementById('go').onclick=()=>{ Q.splice(0,Q.length,...Q0); name=document.getElementById('nm').value.trim(); ctx(); i=0; score=0; wrong=[]; show(); };
+}
+function show(){
+  const x=Q[i];
+  V.innerHTML=`<div class="prog"><span>${i+1} / ${Q.length}</span><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><span>⭐ ${score}</span></div>
+  <div class="card pop"><span class="tag" style="background:${TC[x.t]}">${x.t}</span><div class="q">${x.q}</div>
+  <div class="opts">${x.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div>
+  <div class="fb" id="fb"></div><div id="nx"></div></div>`;
+  V.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function pick(k){
+  const x=Q[i], bs=V.querySelectorAll('.opt'), fb=document.getElementById('fb');
+  bs.forEach(b=>b.disabled=true);
+  if(k===x.a){ score++; bs[k].classList.add('ok'); fb.className='fb ok'; fb.innerHTML='<b>✔ أحسنت! جواب صحيح.</b><br>'+x.e; sOk(); }
+  else { wrong.push(i); bs[k].classList.add('no'); bs[x.a].classList.add('ok'); fb.className='fb no'; fb.innerHTML='<b>✘ انتبه!</b> الجواب الصحيح هو المكتوب بالأخضر.<br>'+x.e; sNo(); }
+  document.getElementById('nx').innerHTML=`<button class="btn" id="next">${i<Q.length-1?'السؤال التالي ⬅️':'🏁 النتيجة'}</button>`;
+  document.getElementById('next').onclick=()=>{ i++; i<Q.length?show():end(); };
+}
+function end(){
+  const p=score/Q.length, st=p>=0.9?3:p>=0.7?2:p>=0.5?1:0;
+  const msg=p>=0.9?'ممتاز! فهمتَ الدرس جيّدًا 🏆':p>=0.7?'جيّد جدًّا! راجع الأسئلة التي أخطأت فيها 👍':p>=0.5?'لا بأس، أعد مشاهدة الفيديو ثمّ حاول من جديد 💪':'أعد مشاهدة الفيديو بتركيز، وستنجح في المرّة القادمة 🌱';
+  V.innerHTML=`<div class="card res pop"><div>${name?'النتيجة: '+name:'نتيجتك'}</div><div class="big">${score} / ${Q.length}</div>
+  <div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><p><b>${msg}</b></p>
+  <p style="margin-top:8px">📸 خذ صورة لهذه الشاشة وأرسلها في تعليقات الدرس على تيليغرام.</p>
+  ${wrong.length?'<button class="btn sec" id="rw">🔁 أعيد الأسئلة التي أخطأتُ فيها ('+wrong.length+')</button>':''}
+  <button class="btn" id="again">↩️ أعيد الاختبار كاملًا</button></div>`;
+  sEnd(); if(st>=2) confetti();
+  document.getElementById('again').onclick=()=>{ Q.splice(0,Q.length,...Q0); i=0; score=0; wrong=[]; show(); };
+  const rw=document.getElementById('rw'); if(rw) rw.onclick=()=>{ const keep=wrong.map(k=>Q[k]); Q.splice(0,Q.length,...keep); i=0; score=0; wrong=[]; show(); };
+}
+function confetti(){
+  const c=document.getElementById('conf'), g=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+  const P=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*0.5,r:4+Math.random()*6,v:2+Math.random()*3,c:['#ffc928','#1a2b5e','#2e7d32','#c62828','#29a3c9'][Math.floor(Math.random()*5)],a:Math.random()*6}));
+  let n=0; (function f(){ g.clearRect(0,0,c.width,c.height); P.forEach(p=>{p.y+=p.v; p.x+=Math.sin(p.a+=0.05); g.fillStyle=p.c; g.fillRect(p.x,p.y,p.r,p.r*0.6);}); if(++n<260) requestAnimationFrame(f); else g.clearRect(0,0,c.width,c.height); })();
+}
+start();
+</script>
+</body>
+</html>
